@@ -166,7 +166,8 @@ export function createCorpus(access, config, store) {
       }
 
       const digests = results.filter((item) => item && item.digest).map((item) => item.digest)
-      if (digests.length === 0) {
+      // A fresh profile or a quiet window has no records to read.
+      if (picked.length > 0 && digests.length === 0) {
         throw failure(
           'SESSION_READ_FAILED',
           failures.length > 0

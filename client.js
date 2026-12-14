@@ -2457,17 +2457,26 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
-        appCtx = ctx
-        ctx.effect(() => ctx.locale.register(NS, { zh: DICT.zh, en: DICT.en }), 'dsh-error-museum: dictionaries')
-        translate = ctx.locale.bind(NS)
-        const label = () => translate('panel.title')
-        ctx.slots.inject('sidebar.panellist', () =>
-          ctx.slots.register(
-            { name: 'sidebar.panellist', id: 'error-museum', order: 40, label, locale: NS },
-            PanelIcon,
-          ),
-        )
-        ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: 'error-museum', locale: NS }, Main))
+        // The two slot declarations can disappear independently during HMR.
+        ctx.effect(function* () {
+          yield ctx.locale.register(NS, { zh: DICT.zh, en: DICT.en })
+          appCtx = ctx
+          translate = ctx.locale.bind(NS)
+          yield () => {
+            if (appCtx === ctx) {
+              appCtx = null
+              translate = (key, vars) => format(DICT.zh[key] ?? key, vars)
+            }
+          }
+          const label = () => translate('panel.title')
+          yield ctx.slots.inject('sidebar.panellist', () =>
+            ctx.slots.register(
+              { name: 'sidebar.panellist', id: 'error-museum', order: 40, label, locale: NS },
+              PanelIcon,
+            ),
+          )
+          yield ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: 'error-museum', locale: NS }, Main))
+        }, 'dsh-error-museum: panel')
       },
     }
   },

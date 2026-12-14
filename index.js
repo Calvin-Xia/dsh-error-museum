@@ -36,20 +36,9 @@ export function apply(ctx, config) {
   const corpus = createCorpus(access, settings, createDigestStore())
   const audits = createAuditStore()
 
-  ctx.effect(
-    () => {
-      const disposers = registerApi(webServer, corpus, settings, audits, access)
-      return () => {
-        for (const dispose of disposers) {
-          try {
-            dispose?.()
-          } catch {
-            /* a route that is already gone is fine */
-          }
-        }
-        corpus.clear()
-      }
-    },
-    'dsh-error-museum: http api',
-  )
+  // Give Cordis ownership of each route as soon as it is registered.
+  ctx.effect(function* () {
+    yield () => corpus.clear()
+    yield* registerApi(webServer, corpus, settings, audits, access)
+  }, 'dsh-error-museum: http api')
 }

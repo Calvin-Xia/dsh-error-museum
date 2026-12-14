@@ -120,7 +120,7 @@ export function createFence(access) {
   }
 }
 
-export function registerApi(webServer, corpus, config, audits, access) {
+export function* registerApi(webServer, corpus, config, audits, access) {
   const rejection = createFence(access)
   const pending = { audits: 0 }
 
@@ -318,11 +318,9 @@ export function registerApi(webServer, corpus, config, audits, access) {
     }
   }
 
-  return [
-    register('exact', `${API_BASE}/report`, reportHandler),
-    register('exact', `${API_BASE}/session`, sessionHandler),
-    register('exact', `${API_BASE}/audit`, auditHandler),
-    register('exact', `${API_BASE}/model`, modelHandler),
-    register('exact', `${API_BASE}/analyze`, analyzeHandler),
-  ]
+  yield register('exact', `${API_BASE}/report`, reportHandler)
+  yield register('exact', `${API_BASE}/session`, sessionHandler)
+  yield register('exact', `${API_BASE}/audit`, auditHandler)
+  yield register('exact', `${API_BASE}/model`, modelHandler)
+  yield register('exact', `${API_BASE}/analyze`, analyzeHandler)
 }
