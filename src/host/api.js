@@ -92,9 +92,19 @@ async function readJsonBody(req) {
   }
 }
 
-/** The fence every route shares. Returns a status code when the request is refused. */
+/**
+ * The fence every route shares. Returns a status code when the request is refused.
+ *
+ * DSH admits every `auth: required` route (the default) before calling its
+ * handler and passes the admitted Peer as the third argument. Desktop loads
+ * the page from `dsh-app://app` and proxies fetches to the Host; that proxy
+ * replaces the cookie and deliberately strips `host`, `origin`, `cookie` and
+ * `sec-fetch-site`. A request carrying that Peer is therefore already
+ * authenticated even though the browser fetch metadata is absent. Only use
+ * the fetch metadata as a fallback for callers that arrive without a Peer.
+ */
 export function createFence(access) {
-  return function rejection(req) {
+  return function rejection(req, peer) {
     const headers = req.headers ?? {}
     const site = headers['sec-fetch-site']
     if (site === 'cross-site') return 403
@@ -116,6 +126,7 @@ export function createFence(access) {
         return 403
       }
     }
+    if (peer !== undefined && peer !== null) return undefined
     return site === 'same-origin' || site === 'none' ? undefined : 403
   }
 }
@@ -128,8 +139,8 @@ export function* registerApi(webServer, corpus, config, audits, access) {
     webServer.register({
       kind,
       path,
-      handler(req, res) {
-        const code = rejection(req)
+      handler(req, res, peer) {
+        const code = rejection(req, peer)
         if (code) return sendJson(res, code, { ok: false, code: 'FORBIDDEN', message: 'Forbidden.', next: 'none' })
         return handler(req, res)
       },

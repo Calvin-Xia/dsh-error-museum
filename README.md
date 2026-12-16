@@ -4,7 +4,7 @@ DeepSeek Harness 插件：把最近 30 天（可切 7 / 30 / 90 天）的 DSH �
 
 ## 安装
 
-v0.4.0 适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
+v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403：Desktop 代理会剥离 `sec-fetch-site`，现在改为信任 Host 已认证并传入的 Peer。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
 
 ```powershell
 dsh plugin --profile <profile> add dsh-error-museum
