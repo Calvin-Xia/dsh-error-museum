@@ -85,5 +85,8 @@ export function normalizeConfig(config) {
     budgetMs: integer(input.budgetMs, 25_000, 2_000, 180_000),
     cacheMs: integer(input.cacheMs, 10 * 60_000, 5_000, 24 * 60 * 60_000),
     concurrency: integer(input.concurrency, 4, 1, 8),
+    // Live feedback is opt-in: the patch row never turns it on by default.
+    feedback: input.feedback === true,
+    feedbackCap: integer(input.feedbackCap, 3, 1, 10),
   }
 }

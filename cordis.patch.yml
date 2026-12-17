@@ -6,3 +6,4 @@
       name: dsh-error-museum
       config:
         days: 30
+        feedback: false

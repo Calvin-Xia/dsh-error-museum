@@ -131,7 +131,7 @@ export function createFence(access) {
   }
 }
 
-export function* registerApi(webServer, corpus, config, audits, access) {
+export function* registerApi(webServer, corpus, config, audits, access, feedback) {
   const rejection = createFence(access)
   const pending = { audits: 0 }
 
@@ -329,9 +329,45 @@ export function* registerApi(webServer, corpus, config, audits, access) {
     }
   }
 
+  /** The live-feedback switch and its audit record. */
+  async function feedbackHandler(req, res) {
+    if (!feedback) return sendJson(res, 404, { ok: false, code: 'NOT_FOUND', message: 'Feedback is not available.', next: 'none' })
+    if (req.method === 'GET') {
+      return sendJson(res, 200, {
+        ok: true,
+        enabled: feedback.isEnabled(),
+        defaultEnabled: feedback.defaultEnabled(),
+        cap: feedback.cap,
+        records: feedback.records(),
+      })
+    }
+    if (req.method !== 'POST') {
+      return sendJson(res, 405, { ok: false, code: 'METHOD_NOT_ALLOWED', message: 'Use GET or POST.', next: 'none' })
+    }
+    if ((req.headers ?? {})[PANEL_HEADER] !== PANEL_TOKEN) {
+      return sendJson(res, 403, { ok: false, code: 'FORBIDDEN', message: 'Feedback can only be switched from the panel.', next: 'none' })
+    }
+    try {
+      const body = await readJsonBody(req)
+      if (typeof body.enabled !== 'boolean') throw failure('BAD_REQUEST', 'enabled must be a boolean.', 'retry')
+      const enabled = feedback.setEnabled(body.enabled)
+      await feedback.flush?.()
+      return sendJson(res, 200, {
+        ok: true,
+        enabled,
+        defaultEnabled: feedback.defaultEnabled(),
+        cap: feedback.cap,
+        records: feedback.records(),
+      })
+    } catch (error) {
+      sendError(res, statusFor(error), error)
+    }
+  }
+
   yield register('exact', `${API_BASE}/report`, reportHandler)
   yield register('exact', `${API_BASE}/session`, sessionHandler)
   yield register('exact', `${API_BASE}/audit`, auditHandler)
   yield register('exact', `${API_BASE}/model`, modelHandler)
   yield register('exact', `${API_BASE}/analyze`, analyzeHandler)
+  if (feedback) yield register('exact', `${API_BASE}/feedback`, feedbackHandler)
 }

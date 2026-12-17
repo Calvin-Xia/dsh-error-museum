@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
     const DICT = {
       zh: {
         'panel.title': '错误博物馆',
-        'page.subtitle': '近 {days} 天 {sessions} 个会话 · {calls} 次工具调用 · 失败 {failureRate} · 冗余 {redundancyRate}',
+        'page.subtitle': '近 {days} 天 · {sessions} 个会话',
         'page.cache': '摘要缓存：复用 {reused} · 新读 {read} · 用时 {ms} ms',
         'range.label': '统计范围',
         'range.days': '{n} 天',
@@ -32,7 +32,6 @@ window.__ModuleLoader__.load({
         'action.retry': '重试',
         'action.more': '再显示 {n} 个',
         'loading': '正在读取会话日志…',
-        'loading.hint': '首次读取整个时间窗口需要几秒。',
         'error.title': '读取失败',
         'kpi.sessions': '会话',
         'kpi.active': '有内容',
@@ -45,21 +44,17 @@ window.__ModuleLoader__.load({
         'kpi.perRequest': '每次需求调用',
         'kpi.aborted': '中断回合',
         'pains.title': '重复痛点',
-        'pains.hint': '跨会话反复出现的失败与摩擦，按涉及会话数排序。',
         'pains.empty': '这个窗口里没有出现明显痛点。',
         'pains.meta': '{count} 次 · {sessions} 个会话',
         'flows.title': '冗余流程',
-        'flows.hint': '同一调用、同一工具序列、同一需求被重复。',
         'flows.empty': '没有发现明显的重复流程。',
         'flows.meta': '{repeats} 次重复 · {sessions} 个会话',
         'flow.duplicate-call': '重复调用',
         'flow.sequence': '重复序列',
         'flow.repeat-prompt': '重复需求',
         'board.title': '会话看板',
-        'board.hint': '按影响的重量分级陈列：出问题的逐张展开，没问题的排成名录。点开卡片看证据，再用已配置模型深挖。',
         'board.band.title': '会话分布',
         'board.band.body': '{n} 个会话',
-        'board.band.axis': '需要处理 ← 会话状态 → 无事发生',
         'board.count': '个会话',
         'board.noCalls': '无调用',
         'board.pain.hint': '有失败、有拒绝，或回合异常。',
@@ -78,10 +73,8 @@ window.__ModuleLoader__.load({
         'card.redundant': '{n} 冗余',
         'detail.metrics': '关键指标',
         'detail.rail': '现场数据',
-        'detail.rail.hint': '这一会话的计数',
         'detail.kinds': '种',
         'detail.trail': '修复过程',
-        'detail.trail.hint': '这一会话里每次失败，按时间。',
         'detail.trail.count': '{n} 次失败',
         'detail.trail.empty': '这个会话里没有可展出的失败。',
         'detail.signatures': '失败签名',
@@ -91,10 +84,9 @@ window.__ModuleLoader__.load({
         'detail.tools': '工具分布',
         'detail.requests': '用户需求',
         'detail.exhibits': '本会话的错误展品',
-        'detail.exhibits.hint': '失败发生在这一刻；点开回到展签看前后轨迹。',
         'detail.exhibits.empty': '这个会话里没有可展出的失败。',
         'detail.audit': '模型分析',
-        'detail.audit.idle': '还没有分析。点「用模型深挖」，用当前配置的默认模型读完这个会话再给结论。',
+        'detail.audit.idle': '还没有分析。',
         'detail.audit.running': '模型正在读这个会话…',
         'detail.audit.input': '输入摘要：{requests} 条需求 / {calls} 次调用 / {failures} 处失败',
         'detail.audit.by': '由 {model} 生成',
@@ -124,9 +116,15 @@ window.__ModuleLoader__.load({
         'kind.approval': '审批',
         'view.museum': '展厅',
         'view.sessions': '会话',
-        'museum.latin': 'THE ERROR MUSEUM',
-        'museum.subtitle': '近 {days} 天收录 {exhibits} 件 · {sessions} 个会话 · 复原 {recovery} · 自省 {reflection}',
-        'museum.tagline': '每一件失败都带着前因与后果；这里保存模型面对错误时的真实处置。',
+        'feedback.label': '自动回灌',
+        'feedback.hint': '开启后，同一回合内同一物种再次失败时，会在当前会话追加一条固定的英文纠偏提示。默认关闭。',
+        'feedback.records.title': '注入记录',
+        'feedback.outcome.nextOk': '下一步成功',
+        'feedback.outcome.nextFailed': '下一步失败',
+        'feedback.outcome.noNext': '无后续调用',
+        'feedback.outcome.again': '同物种再次失败',
+        'feedback.outcome.clean': '未再出现',
+        'feedback.error': '切换失败：{message}',
         'museum.kpi.exhibits': '馆藏',
         'museum.kpi.exhibits.foot': '{sessions} 个会话 · 近 7 天 +{recent}',
         'museum.kpi.recovery': '复原率',
@@ -140,11 +138,9 @@ window.__ModuleLoader__.load({
         'museum.kpi.steps': '平均复原步数',
         'museum.kpi.steps.foot': '{pending} 件未定论',
         'museum.species.title': '藏品类型',
-        'museum.species.hint': '按藏品数量排列；点一类只看它。',
         'museum.species.all': '全部',
         'museum.species.meta': '{count} 件 · {sessions} 个会话 · 复原 {fixed}',
         'museum.daily.title': '入藏曲线',
-        'museum.daily.hint': '每天新增的藏品数量；只统计可确认的失败。',
         'museum.daily.peak': '峰值 {date} · {count} 件',
         'museum.daily.week': '近 7 天 +{count}',
         'museum.daily.empty': '这个窗口里没有藏品。',
@@ -155,31 +151,20 @@ window.__ModuleLoader__.load({
         'museum.filter.empty': '没有符合这个筛选的藏品。',
         'museum.board.title': '展厅',
         'museum.board.shown': '陈列 {shown} / 馆藏 {total} 件',
-        'museum.board.hint': '按失败之后的处置分室陈列；带子的宽度就是藏品数量，点一段走到那一室。',
         'museum.band.title': '馆藏分布',
-        'museum.band.body': '馆藏 {total} 件 · 本墙陈列 {shown} 件',
-        'museum.band.axis': '自愈 ← 失败之后的去向 → 未处置',
         'museum.notes.title': '策展人按',
-        'museum.notes.hint': '只根据本期展品的统计写成，不做语义猜测。',
         'museum.hall.restored': '复原室',
-        'museum.hall.restored.hint': '换参数、换工具，或自省之后改道。',
         'museum.hall.retried': '重试室',
-        'museum.hall.retried.hint': '同一动作被再次执行，或同一错误再次出现。',
         'museum.hall.handback': '交还室',
-        'museum.hall.handback.hint': '模型说明情况，把决定交回用户。',
         'museum.hall.stalled': '搁置室',
-        'museum.hall.stalled.hint': '没有后续动作，或回合异常结束。',
         'museum.hall.empty': '这一室暂时空着。',
-        'museum.hall.hung': '件陈列',
         'museum.hall.stored': '馆藏 {n} 件',
-        'museum.hall.rare': '本室仅此数件，全部上墙',
         'museum.no': 'No. {no}',
         'museum.card.retried': '原样重试 ×{n}',
         'museum.card.reflected': '自省',
         'museum.card.repeated': '再次入馆',
         'museum.card.refused': '用户拒绝',
         'museum.card.turn': '第 {n} 回合',
-        'museum.card.open': '查看展签',
         'museum.more': '再陈列 {n} 件',
         'museum.empty': '本馆暂未入藏。',
         'museum.empty.hint': '这个时间窗里没有可展出的失败；换个范围，或点「刷新」重新收录。',
@@ -233,7 +218,7 @@ window.__ModuleLoader__.load({
       },
       en: {
         'panel.title': 'The Error Museum',
-        'page.subtitle': 'Last {days} days: {sessions} Sessions · {calls} tool calls · {failureRate} failed · {redundancyRate} redundant',
+        'page.subtitle': 'Last {days} days · {sessions} Sessions',
         'page.cache': 'Digest cache: {reused} reused · {read} read · {ms} ms',
         'range.label': 'Range',
         'range.days': '{n} days',
@@ -244,7 +229,6 @@ window.__ModuleLoader__.load({
         'action.retry': 'Retry',
         'action.more': 'Show {n} more',
         'loading': 'Reading Session logs…',
-        'loading.hint': 'The first read of the whole window takes a few seconds.',
         'error.title': 'Could not read',
         'kpi.sessions': 'Sessions',
         'kpi.active': 'With content',
@@ -257,21 +241,17 @@ window.__ModuleLoader__.load({
         'kpi.perRequest': 'Calls per request',
         'kpi.aborted': 'Aborted turns',
         'pains.title': 'Repeated pain',
-        'pains.hint': 'Failures and friction that recur across Sessions, ranked by Sessions affected.',
         'pains.empty': 'No clear pain in this window.',
         'pains.meta': '{count} times · {sessions} Sessions',
         'flows.title': 'Redundant flow',
-        'flows.hint': 'The same call, the same tool sequence, the same request asked again.',
         'flows.empty': 'No obvious repeated flow.',
         'flows.meta': '{repeats} repeats · {sessions} Sessions',
         'flow.duplicate-call': 'Repeated call',
         'flow.sequence': 'Repeated sequence',
         'flow.repeat-prompt': 'Repeated request',
         'board.title': 'Session board',
-        'board.hint': 'Shelved by weight: what went wrong gets a full card, what did not becomes a roster line. Open a card for the evidence, then audit it with the configured model.',
         'board.band.title': 'Sessions by state',
         'board.band.body': '{n} Sessions',
-        'board.band.axis': 'needs attention ← Session state → nothing happened',
         'board.count': 'Sessions',
         'board.noCalls': 'no calls',
         'board.pain.hint': 'Failures, refusals, or an abnormal turn.',
@@ -290,10 +270,8 @@ window.__ModuleLoader__.load({
         'card.redundant': '{n} redundant',
         'detail.metrics': 'Metrics',
         'detail.rail': 'On the record',
-        'detail.rail.hint': 'Counts for this Session',
         'detail.kinds': 'kinds',
         'detail.trail': 'Conservation record',
-        'detail.trail.hint': 'Each failure in this Session, in order.',
         'detail.trail.count': '{n} failures',
         'detail.trail.empty': 'No exhibit-worthy failure in this Session.',
         'detail.signatures': 'Failure signatures',
@@ -303,10 +281,9 @@ window.__ModuleLoader__.load({
         'detail.tools': 'Tool usage',
         'detail.requests': 'User requests',
         'detail.exhibits': 'Exhibits from this Session',
-        'detail.exhibits.hint': 'Where the failures happened; open one for its before and after.',
         'detail.exhibits.empty': 'No exhibit-worthy failure in this Session.',
         'detail.audit': 'Model audit',
-        'detail.audit.idle': 'Not audited yet. Use "Audit with model" to have the configured default model read this Session and report back.',
+        'detail.audit.idle': 'No analysis yet.',
         'detail.audit.running': 'The model is reading this Session…',
         'detail.audit.input': 'Input digest: {requests} requests / {calls} calls / {failures} failures',
         'detail.audit.by': 'Generated by {model}',
@@ -336,9 +313,15 @@ window.__ModuleLoader__.load({
         'kind.approval': 'approval',
         'view.museum': 'Gallery',
         'view.sessions': 'Sessions',
-        'museum.latin': 'THE ERROR MUSEUM',
-        'museum.subtitle': 'Last {days} days: {exhibits} exhibits · {sessions} Sessions · {recovery} recovered · {reflection} self-corrected',
-        'museum.tagline': 'Every failure arrives with a before and an after; this is where the model’s actual handling is kept.',
+        'feedback.label': 'Auto feedback',
+        'feedback.hint': 'When on, a fixed English reminder is appended to this Session when the same species fails again in the same turn. Off by default.',
+        'feedback.records.title': 'Injection log',
+        'feedback.outcome.nextOk': 'next call ok',
+        'feedback.outcome.nextFailed': 'next call failed',
+        'feedback.outcome.noNext': 'no later call',
+        'feedback.outcome.again': 'same species returned',
+        'feedback.outcome.clean': 'not seen again',
+        'feedback.error': 'Switch failed: {message}',
         'museum.kpi.exhibits': 'Collection',
         'museum.kpi.exhibits.foot': '{sessions} Sessions · +{recent} in 7 days',
         'museum.kpi.recovery': 'Recovered',
@@ -352,11 +335,9 @@ window.__ModuleLoader__.load({
         'museum.kpi.steps': 'Calls to recover',
         'museum.kpi.steps.foot': '{pending} still undecided',
         'museum.species.title': 'Species',
-        'museum.species.hint': 'Ordered by exhibit count; pick one to see only that species.',
         'museum.species.all': 'All',
         'museum.species.meta': '{count} pieces · {sessions} Sessions · {fixed} recovered',
         'museum.daily.title': 'Accessions by day',
-        'museum.daily.hint': 'New exhibits per day; confirmed failures only.',
         'museum.daily.peak': 'Peak {date} · {count}',
         'museum.daily.week': '+{count} in 7 days',
         'museum.daily.empty': 'No exhibits in this window.',
@@ -367,31 +348,20 @@ window.__ModuleLoader__.load({
         'museum.filter.empty': 'No exhibit matches this filter.',
         'museum.board.title': 'Halls',
         'museum.board.shown': '{shown} of {total} exhibits hung',
-        'museum.board.hint': 'Hung by how the failure was handled; the band’s width is the collection, and a segment walks you to that room.',
         'museum.band.title': 'Collection by outcome',
-        'museum.band.body': '{total} stored · {shown} on this wall',
-        'museum.band.axis': 'self-healed ← where the failure went → unattended',
         'museum.notes.title': 'Curator’s notes',
-        'museum.notes.hint': 'Written from this window’s exhibits only, with no semantic guessing.',
         'museum.hall.restored': 'Restoration',
-        'museum.hall.restored.hint': 'Arguments or tools changed, or a stated correction.',
         'museum.hall.retried': 'Retries',
-        'museum.hall.retried.hint': 'The same action ran again, or the same error returned.',
         'museum.hall.handback': 'Handed back',
-        'museum.hall.handback.hint': 'The model explained and returned the decision to the user.',
         'museum.hall.stalled': 'Stalled',
-        'museum.hall.stalled.hint': 'No follow-up, or the turn ended abnormally.',
         'museum.hall.empty': 'This hall is empty.',
-        'museum.hall.hung': 'hung',
         'museum.hall.stored': '{n} stored',
-        'museum.hall.rare': 'Only a few pieces; all of them are hung',
         'museum.no': 'No. {no}',
         'museum.card.retried': 'Verbatim retry ×{n}',
         'museum.card.reflected': 'Self-corrected',
         'museum.card.repeated': 'Same error again',
         'museum.card.refused': 'User refused',
         'museum.card.turn': 'Turn {n}',
-        'museum.card.open': 'Open the label',
         'museum.more': 'Hang {n} more',
         'museum.empty': 'Nothing has been accessioned yet.',
         'museum.empty.hint': 'No failure in this window can be exhibited; change the range or refresh the collection.',
@@ -637,13 +607,12 @@ window.__ModuleLoader__.load({
 .si-btn:disabled{opacity:.5;cursor:default}
 .si-btn.primary{background:var(--dsw-alias-brand-primary);border-color:transparent;color:var(--dsw-alias-bg-base);font-weight:600}
 .si-btn.primary:hover{opacity:.9}
-.si-btn.ghost{border-color:transparent;background:transparent;color:var(--dsw-alias-label-secondary);padding-left:6px;padding-right:6px}
+.si-btn.ghost{border-color:transparent;background:transparent;color:var(--dsw-alias-label-secondary);padding-left:10px;padding-right:10px}
 .si-btn.ghost:hover{color:var(--dsw-alias-label-primary);background:transparent}
 .si-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .si-card{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.si-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--si-line,var(--dsw-alias-border-l1))}
+.si-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--si-line,var(--dsw-alias-border-l1))}
 .si-card-title{margin:0;font-size:14px;font-weight:650;font-family:var(--si-serif,inherit);letter-spacing:.04em}
-.si-card-hint{margin:0;color:var(--dsw-alias-label-secondary);font-size:11.5px}
 .si-empty{color:var(--dsw-alias-label-secondary);font-size:12px;padding:8px 0}
 .si-rows{display:flex;flex-direction:column;gap:9px}
 .si-row{display:flex;flex-direction:column;gap:3px}
@@ -654,7 +623,7 @@ window.__ModuleLoader__.load({
 .si-fill{display:block;height:100%;border-radius:2px;background:var(--si-gold,var(--dsw-alias-brand-primary))}
 .si-fill.bad{background:var(--dsw-alias-state-error-primary)}
 .si-fill.warn{background:var(--dsw-alias-state-warn-primary)}
-.si-tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;padding:0 7px;font-size:10.5px;line-height:17px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
+.si-tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;padding:3px 10px;font-size:11px;line-height:1.35;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .si-tag.bad{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary)}
 .si-tag.warn{color:var(--dsw-alias-state-warn-primary);border-color:var(--dsw-alias-state-warn-primary)}
 .si-tag.ok{color:var(--dsw-alias-state-success-primary);border-color:var(--dsw-alias-state-success-primary)}
@@ -663,17 +632,16 @@ window.__ModuleLoader__.load({
 .si-tier:first-of-type{border-top:0}
 .si-tier-label{display:flex;flex-direction:column;gap:3px;position:sticky;top:6px;align-self:start;padding:2px 6px 0 0}
 .si-tier-name{display:flex;align-items:baseline;gap:7px;font-family:var(--si-serif);font-size:13.5px;font-weight:600;letter-spacing:.05em}
-.si-tier-roman{font-size:9.5px;letter-spacing:.2em;color:var(--si-gold);font-family:var(--si-serif)}
+.si-tier-roman{font-size:11px;letter-spacing:.06em;color:var(--si-gold);font-family:var(--si-serif)}
 .si-tier-count{font-family:var(--si-serif);font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}
-.si-tier-count span{font-size:10.5px;color:var(--si-muted);font-family:inherit;margin-left:4px}
-.si-tier-hint{margin:1px 0 0;font-size:10.5px;color:var(--si-muted);line-height:1.45}
+.si-tier-count span{font-size:11px;color:var(--si-muted);font-family:inherit;margin-left:4px}
 .si-tier-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:9px;align-content:start}
 .si-tier-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-content:start}
 .si-ledger{columns:3;column-gap:20px}
 .si-line{display:flex;align-items:baseline;gap:8px;width:100%;min-width:0;text-align:left;border:0;border-bottom:1px dotted var(--si-line);background:none;padding:5px 2px;font:inherit;color:inherit;cursor:pointer;break-inside:avoid}
 .si-line:hover{background:var(--dsw-alias-bg-layer-1)}
 .si-line-title{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.si-line-meta{font-size:10.5px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-line-meta{font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .si-line-meta.bad{color:var(--dsw-alias-state-error-primary)}
 .si-line-meta.gold{color:var(--si-gold)}
 .si-line.dim .si-line-title,.si-line.dim .si-line-meta{color:var(--si-muted);opacity:.75}
@@ -682,12 +650,9 @@ window.__ModuleLoader__.load({
 .si-dot.redundant{background:var(--dsw-alias-state-warn-primary)}
 .si-dot.ok{background:var(--dsw-alias-state-success-primary)}
 .si-col-count{font-size:11.5px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
-.si-session{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;border:1px solid var(--dsw-alias-border-l1);border-left-width:2px;background:var(--dsw-alias-bg-base);border-radius:9px;padding:9px 10px;cursor:pointer;font:inherit;color:inherit;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.si-session{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);border-radius:9px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
 .si-session:hover{background:var(--dsw-alias-bg-layer-2);transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in oklab,var(--dsw-alias-label-primary) 8%,transparent)}
 .si-session:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
-.si-session[data-status="pain"]{border-left-color:var(--dsw-alias-state-error-primary)}
-.si-session[data-status="redundant"]{border-left-color:var(--dsw-alias-state-warn-primary)}
-.si-session[data-status="ok"]{border-left-color:var(--dsw-alias-state-success-primary)}
 .si-session-title{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;word-break:break-word}
 .si-session-ws{font-size:11px;color:var(--dsw-alias-label-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .si-session-metrics{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
@@ -695,14 +660,14 @@ window.__ModuleLoader__.load({
 .si-session-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .si-chips{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
 .si-detail-head{display:flex;flex-direction:column;gap:6px}
-.si-detail-hero{position:relative;border:1px solid var(--si-line,var(--dsw-alias-border-l1));border-radius:3px;background:var(--si-paper,var(--dsw-alias-bg-layer-1));padding:15px 19px 14px;box-shadow:inset 0 0 0 4px color-mix(in oklab,var(--dsw-alias-bg-base) 62%,transparent),inset 0 0 0 5px var(--si-gold-soft,transparent);display:flex;flex-direction:column;gap:5px}
+.si-detail-hero{position:relative;border:1px solid var(--si-line,var(--dsw-alias-border-l1));border-radius:3px;background:var(--si-paper,var(--dsw-alias-bg-layer-1));padding:16px 20px 16px;display:flex;flex-direction:column;gap:5px}
 .si-detail-hero-title{margin:1px 0 0;font-family:var(--si-serif,inherit);font-size:20px;font-weight:600;letter-spacing:.03em;line-height:1.35;word-break:break-word}
 .si-detail-hero-sub{margin:0;font-size:11.5px;color:var(--si-muted,var(--dsw-alias-label-secondary));word-break:break-word}
 .si-detail-hero-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .si-detail-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .si-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
 .si-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-.si-item{display:flex;flex-direction:column;gap:4px;border-left:2px solid var(--dsw-alias-border-l2);padding-left:9px}
+.si-item{display:flex;flex-direction:column;gap:4px;border-left:2px solid var(--dsw-alias-border-l2);padding-left:12px}
 .si-item.pain{border-left-color:var(--dsw-alias-state-error-primary)}
 .si-item.warn{border-left-color:var(--dsw-alias-state-warn-primary)}
 .si-item-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -716,7 +681,7 @@ window.__ModuleLoader__.load({
 .si-audit-body li{margin:2px 0}
 .si-audit-body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;background:var(--dsw-alias-bg-layer-2);border-radius:4px;padding:0 4px}
 .si-note{font-size:11.5px;color:var(--dsw-alias-label-secondary);margin:0}
-.si-banner{border:1px solid var(--dsw-alias-state-error-primary);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;background:var(--dsw-alias-bg-layer-1)}
+.si-banner{border:1px solid var(--dsw-alias-state-error-primary);border-radius:10px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;background:var(--dsw-alias-bg-layer-1)}
 .si-banner-title{font-size:12.5px;font-weight:650;color:var(--dsw-alias-state-error-primary)}
 .si-banner-body{font-size:12px;color:var(--dsw-alias-label-secondary);word-break:break-word}
 .si-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -741,99 +706,84 @@ window.__ModuleLoader__.load({
   --si-status-redundant:var(--si-gold);
   --si-status-ok:color-mix(in oklab,var(--dsw-alias-state-success-primary) 80%,var(--dsw-alias-label-primary) 20%);
 }
-.si-museum-head{position:relative;padding:20px 26px 17px;border:1px solid var(--si-line);border-radius:3px;background:var(--si-paper);box-shadow:inset 0 0 0 5px color-mix(in oklab,var(--dsw-alias-bg-base) 62%,transparent),inset 0 0 0 6px var(--si-gold-soft)}
+.si-museum-head{position:relative;padding:22px 28px 20px;border:1px solid var(--si-line);border-radius:3px;background:var(--si-paper)}
 .si-museum-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .si-museum-name{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
 .si-museum-name h1{margin:0;font-family:var(--si-serif);font-size:25px;line-height:1.15;font-weight:600;letter-spacing:.08em}
-.si-museum-latin{font-family:var(--si-serif);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--si-gold);font-weight:600;white-space:nowrap}
-.si-museum-tagline{margin:7px 0 0;font-family:var(--si-serif);font-size:12.5px;color:var(--si-muted);letter-spacing:.01em}
-.si-ornament{display:flex;align-items:center;gap:10px;margin:13px 0 0;color:var(--si-gold)}
-.si-ornament::before,.si-ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--si-gold-soft) 30%,var(--si-gold))}
-.si-ornament::after{background:linear-gradient(90deg,var(--si-gold),var(--si-gold-soft) 70%,transparent)}
-.si-ornament i{width:6px;height:6px;border:1px solid var(--si-gold);transform:rotate(45deg);display:block}
 .si-tabs{display:inline-flex;gap:2px;border:1px solid var(--si-line);border-radius:2px;padding:2px;background:var(--si-paper-deep)}
 .si-tabs button{border:0;background:transparent;color:var(--si-muted);font:inherit;font-size:11.5px;letter-spacing:.06em;padding:4px 12px;border-radius:1px;cursor:pointer}
 .si-tabs button[aria-pressed="true"]{background:var(--si-paper);color:var(--dsw-alias-label-primary);box-shadow:inset 0 0 0 1px var(--si-line)}
 .si-tabs button:hover{color:var(--dsw-alias-label-primary)}
 .si-plaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
-.si-plaque{position:relative;border:1px solid var(--si-line);border-radius:2px;background:var(--si-paper);padding:10px 12px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.si-plaque::before{content:"";position:absolute;left:12px;top:0;width:24px;height:1px;background:var(--si-gold)}
-.si-plaque-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--si-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-plaque{position:relative;border:1px solid var(--si-line);border-radius:2px;background:var(--si-paper);padding:12px 14px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.si-plaque::before{content:"";position:absolute;left:14px;top:0;width:24px;height:1px;background:var(--si-gold)}
+.si-plaque-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--si-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .si-plaque-value{font-family:var(--si-serif);font-size:23px;line-height:1.22;font-variant-numeric:tabular-nums}
-.si-plaque-foot{font-size:10.5px;color:var(--si-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .si-plaque.gold .si-plaque-value{color:var(--si-gold)}
 .si-plaque.bad .si-plaque-value{color:var(--dsw-alias-state-error-primary)}
 .si-plaque.warn .si-plaque-value{color:var(--dsw-alias-state-warn-primary)}
 .si-species-wall{display:flex;flex-wrap:wrap;gap:6px}
-.si-species-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--si-line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:3px 11px 3px 9px;cursor:pointer;line-height:20px}
+.si-species-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--si-line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;padding:5px 12px 5px 10px;cursor:pointer;line-height:1.4}
 .si-species-chip:hover{border-color:var(--si-line-strong)}
 .si-species-chip[aria-pressed="true"]{border-color:var(--si-gold);box-shadow:inset 0 0 0 1px var(--si-gold-soft);color:var(--dsw-alias-label-primary)}
 .si-species-chip .si-dot{width:6px;height:6px;background:var(--si-gold)}
-.si-species-count{font-size:10.5px;color:var(--si-muted);font-variant-numeric:tabular-nums}
+.si-species-count{font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums}
 .si-species-bar{position:relative;width:36px;height:2px;background:var(--si-line);border-radius:1px;overflow:hidden}
 .si-species-bar i{position:absolute;inset:0 auto 0 0;background:var(--si-gold);display:block}
 .si-route{display:flex;flex-direction:column;gap:7px}
 .si-band{display:flex;height:38px;border:1px solid var(--si-line);background:var(--si-paper);overflow:hidden}
-.si-band-seg{display:flex;align-items:center;justify-content:center;gap:7px;min-width:2px;border:0;padding:0;background:var(--tone);color:var(--dsw-alias-bg-base);font:inherit;font-family:var(--si-serif);font-size:10.5px;letter-spacing:.18em;cursor:pointer;box-shadow:inset -1px 0 0 color-mix(in oklab,var(--dsw-alias-bg-base) 55%,transparent)}
-.si-band-seg i{font-style:normal;font-family:var(--si-mono);font-size:9px;letter-spacing:.04em}
+.si-band-seg{display:flex;align-items:center;justify-content:center;gap:7px;min-width:2px;border:0;padding:0;background:var(--tone);color:var(--dsw-alias-bg-base);font:inherit;font-family:var(--si-serif);font-size:11.5px;letter-spacing:.06em;cursor:pointer;box-shadow:inset -1px 0 0 color-mix(in oklab,var(--dsw-alias-bg-base) 55%,transparent)}
+.si-band-seg i{font-style:normal;font-family:var(--si-mono);font-size:11px;letter-spacing:.01em}
 .si-band-seg:hover{filter:brightness(1.07)}
 .si-band-seg:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}
-.si-band-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--si-muted)}
-.si-band-cap b{font-family:var(--si-serif);font-size:11px;letter-spacing:.08em;color:var(--dsw-alias-label-primary);font-weight:600}
-.si-axis{display:flex;align-items:center;gap:10px;font-family:var(--si-serif);font-size:9.5px;letter-spacing:.14em;color:var(--si-muted)}
-.si-axis::before,.si-axis::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--si-line))}
-.si-axis::after{background:linear-gradient(90deg,var(--si-line),transparent)}
+.si-band-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--si-muted)}
+.si-band-cap b{font-family:var(--si-serif);font-size:12px;letter-spacing:.04em;color:var(--dsw-alias-label-primary);font-weight:600}
 .si-legend{display:flex;flex-wrap:wrap;gap:5px 22px}
 .si-legend-item{display:flex;align-items:baseline;gap:6px;border:0;background:transparent;padding:2px 0;font:inherit;color:inherit;cursor:pointer;min-width:0}
 .si-legend-item::before{content:"";width:7px;height:7px;flex:0 0 auto;background:var(--tone);align-self:center}
 .si-legend-item:hover .si-legend-name{color:var(--gold)}
 .si-legend-name{display:flex;align-items:baseline;gap:5px;font-family:var(--si-serif);font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-.si-legend-name em{font-style:normal;font-size:9px;letter-spacing:.18em;color:var(--si-gold)}
+.si-legend-name em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--si-gold)}
 .si-legend-value{font-family:var(--si-serif);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.si-legend-value span{font-size:10px;color:var(--si-muted);font-family:inherit;margin-left:4px}
+.si-legend-value span{font-size:11px;color:var(--si-muted);font-family:inherit;margin-left:4px}
 .si-wall{display:flex;flex-direction:column}
 .si-section{display:grid;grid-template-columns:154px minmax(0,1fr);gap:16px;border-top:1px solid var(--si-line);padding:13px 0 7px;scroll-margin-top:8px}
 .si-section.rare{background:color-mix(in oklab,var(--si-paper) 46%,transparent)}
 .si-section-label{display:flex;flex-direction:column;gap:3px;position:sticky;top:6px;align-self:start;padding:2px 6px 0 0}
-.si-section-roman{font-family:var(--si-serif);font-size:9.5px;letter-spacing:.22em;color:var(--si-gold)}
+.si-section-roman{font-family:var(--si-serif);font-size:11px;letter-spacing:.06em;color:var(--si-gold)}
 .si-section-name{font-family:var(--si-serif);font-size:14.5px;font-weight:600;letter-spacing:.07em;line-height:1.3}
 .si-section-count{font-family:var(--si-serif);font-size:21px;font-variant-numeric:tabular-nums;line-height:1.1}
-.si-section-count span{font-size:10.5px;color:var(--si-muted);font-family:inherit;margin-left:4px}
-.si-section-hint{margin:2px 0 0;font-size:10.5px;color:var(--si-muted);line-height:1.5}
-.si-section-flag{margin-top:5px;font-family:var(--si-serif);font-size:10px;letter-spacing:.03em;color:var(--si-gold);border-left:2px solid var(--si-gold);padding-left:6px;line-height:1.4}
+.si-section-hint{margin:4px 0 0;font-size:11.5px;color:var(--si-muted);line-height:1.5}
 .si-wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:9px;align-content:start}
-.si-wall-more{grid-column:1/-1;border:1px dashed var(--si-line-strong);background:transparent;color:var(--si-muted);font:inherit;font-family:var(--si-serif);font-size:11px;letter-spacing:.04em;padding:6px;cursor:pointer}
+.si-wall-more{grid-column:1/-1;border:1px dashed var(--si-line-strong);background:transparent;color:var(--si-muted);font:inherit;font-family:var(--si-serif);font-size:11.5px;letter-spacing:.03em;padding:9px 10px;cursor:pointer}
 .si-wall-more:hover{color:var(--dsw-alias-label-primary);border-color:var(--si-gold)}
-.si-exhibit{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;width:100%;border:1px solid var(--si-line);border-radius:2px;background:var(--dsw-alias-bg-base);color:inherit;font:inherit;padding:12px 12px 10px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.si-exhibit::after{content:"";position:absolute;inset:4px;border:1px solid var(--si-gold-soft);pointer-events:none;border-radius:1px}
+.si-exhibit{position:relative;display:flex;flex-direction:column;gap:9px;text-align:left;width:100%;border:1px solid var(--si-line);border-radius:2px;background:var(--dsw-alias-bg-base);color:inherit;font:inherit;padding:14px 15px 13px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .si-exhibit:hover{border-color:var(--si-line-strong);transform:translateY(-2px);box-shadow:0 7px 18px color-mix(in oklab,var(--dsw-alias-label-primary) 8%,transparent)}
 .si-exhibit:focus-visible{outline:2px solid var(--si-gold);outline-offset:2px}
 .si-exhibit.reflected{border-left:2px solid var(--si-gold)}
-.si-exhibit-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:2px}
-.si-exhibit-no{font-family:var(--si-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--si-gold)}
-.si-exhibit-time{font-size:10px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-exhibit-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.si-exhibit-no{font-family:var(--si-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--si-gold)}
+.si-exhibit-time{font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .si-exhibit-species{font-family:var(--si-serif);font-size:13.5px;font-weight:600;line-height:1.4;letter-spacing:.02em;word-break:break-word}
-.si-exhibit-tool{font-family:var(--si-mono);font-size:10px;color:var(--si-muted)}
-.si-exhibit-quote{font-family:var(--si-mono);font-size:10.5px;line-height:1.55;color:var(--si-muted);background:var(--si-paper-deep);border-radius:1px;padding:5px 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.si-exhibit-badges{display:flex;flex-wrap:wrap;gap:4px}
-.si-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;letter-spacing:.05em;border:1px solid var(--si-line);border-radius:999px;padding:0 6px;line-height:15px;color:var(--si-muted);white-space:nowrap}
+.si-exhibit-quote{font-family:var(--si-mono);font-size:11.5px;line-height:1.55;color:var(--si-muted);background:var(--si-paper-deep);border-radius:1px;padding:8px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.si-exhibit-badges{display:flex;flex-wrap:wrap;gap:6px}
+.si-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;letter-spacing:.02em;border:1px solid var(--si-line);border-radius:999px;padding:3px 9px;line-height:1.35;color:var(--si-muted);white-space:nowrap}
 .si-badge.gold{color:var(--si-gold);border-color:color-mix(in oklab,var(--si-gold) 55%,transparent)}
 .si-badge.ok{color:var(--dsw-alias-state-success-primary);border-color:color-mix(in oklab,var(--dsw-alias-state-success-primary) 45%,transparent)}
 .si-badge.bad{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 45%,transparent)}
-.si-exhibit-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10px;color:var(--si-muted);border-top:1px dotted var(--si-line);padding-top:6px;margin-top:auto}
+.si-exhibit-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:var(--si-muted);border-top:1px dotted var(--si-line);padding-top:10px;margin-top:auto}
 .si-exhibit-session{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.si-exhibit-open{white-space:nowrap;flex:0 0 auto}
 .si-placard{position:relative;border:1px solid var(--si-line);border-radius:3px;background:var(--si-paper);padding:19px 22px 18px;box-shadow:inset 0 0 0 5px color-mix(in oklab,var(--dsw-alias-bg-base) 62%,transparent),inset 0 0 0 6px var(--si-gold-soft);display:flex;flex-direction:column;gap:13px}
 .si-placard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.si-placard-no{font-family:var(--si-mono);font-size:10px;letter-spacing:.16em;color:var(--si-gold);text-transform:uppercase}
+.si-placard-no{font-family:var(--si-mono);font-size:11px;letter-spacing:.04em;color:var(--si-gold);text-transform:uppercase}
 .si-placard-species{font-family:var(--si-serif);font-size:21px;font-weight:600;letter-spacing:.04em;margin:3px 0 0;line-height:1.3}
 .si-placard-sub{font-size:11.5px;color:var(--si-muted);margin:4px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.si-placard-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px 14px;padding:10px 0 2px;border-top:1px solid var(--si-line)}
+.si-placard-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px 14px;padding:14px 0 4px;border-top:1px solid var(--si-line)}
 .si-placard-meta div{display:flex;flex-direction:column;gap:1px;min-width:0}
-.si-placard-meta dt{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--si-muted)}
+.si-placard-meta dt{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--si-muted);line-height:1.4}
 .si-placard-meta dd{margin:0;font-family:var(--si-serif);font-size:13px;font-variant-numeric:tabular-nums}
 .si-artifact{position:relative;border:1px solid var(--si-line-strong);background:var(--dsw-alias-bg-layer-2);padding:12px 14px;font-family:var(--si-mono);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow:auto}
-.si-artifact-label{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--si-gold);margin-bottom:5px;font-family:var(--si-serif)}
+.si-artifact-label{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--si-gold);margin-bottom:8px;font-family:var(--si-serif)}
 .si-artifact::before,.si-artifact::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--si-gold);pointer-events:none}
 .si-artifact::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .si-artifact::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
@@ -842,46 +792,46 @@ window.__ModuleLoader__.load({
 .si-step::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--si-line)}
 .si-step:first-child::before{top:9px}
 .si-step:last-child::before{bottom:calc(100% - 9px)}
-.si-node{position:relative;width:17px;height:17px;border-radius:50%;border:1px solid var(--si-line-strong);background:var(--dsw-alias-bg-base);margin-top:1px;display:grid;place-items:center;font-size:8px;line-height:1;color:var(--si-muted);z-index:1}
+.si-node{position:relative;width:18px;height:18px;border-radius:50%;border:1px solid var(--si-line-strong);background:var(--dsw-alias-bg-base);margin-top:1px;display:grid;place-items:center;font-size:11px;line-height:1;color:var(--si-muted);z-index:1}
 .si-step.ok .si-node{border-color:var(--dsw-alias-state-success-primary);color:var(--dsw-alias-state-success-primary)}
 .si-step.fail .si-node{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary);background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 12%,var(--dsw-alias-bg-base))}
 .si-step.reflect .si-node{border-color:var(--si-gold);color:var(--si-gold);border-radius:2px;transform:rotate(45deg)}
 .si-step-body{display:flex;flex-direction:column;gap:2px;min-width:0}
 .si-step-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .si-step-tool{font-family:var(--si-serif);font-size:12.5px;font-weight:600}
-.si-step-args{font-family:var(--si-mono);font-size:10.5px;color:var(--si-muted);word-break:break-word}
-.si-step-tag{font-size:9.5px;letter-spacing:.06em;border:1px solid var(--si-line);border-radius:999px;padding:0 5px;line-height:14px;color:var(--si-muted)}
+.si-step-args{font-family:var(--si-mono);font-size:11px;color:var(--si-muted);word-break:break-word}
+.si-step-tag{font-size:11px;letter-spacing:.02em;border:1px solid var(--si-line);border-radius:999px;padding:2px 8px;line-height:1.35;color:var(--si-muted)}
 .si-step-tag.ok{color:var(--dsw-alias-state-success-primary);border-color:color-mix(in oklab,var(--dsw-alias-state-success-primary) 40%,transparent)}
 .si-step-tag.fail{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in oklab,var(--dsw-alias-state-error-primary) 40%,transparent)}
-.si-quote-block{border-left:2px solid var(--si-gold);padding:2px 0 2px 12px;font-family:var(--si-serif);font-size:13px;line-height:1.65}
-.si-quote-meta{display:block;font-family:var(--si-serif);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--si-gold);margin-bottom:3px}
-.si-curator{border-top:1px solid var(--si-line);padding-top:10px;font-family:var(--si-serif);font-size:12.5px;line-height:1.75}
-.si-curator-label{display:block;font-family:var(--si-serif);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--si-gold);margin-bottom:4px}
-.si-note-card{border:1px solid var(--si-line);border-radius:2px;background:var(--si-paper);padding:13px 16px;display:flex;flex-direction:column;gap:8px}
+.si-quote-block{border-left:2px solid var(--si-gold);padding:3px 0 3px 14px;font-family:var(--si-serif);font-size:13px;line-height:1.65}
+.si-quote-meta{display:block;font-family:var(--si-serif);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--si-gold);margin-bottom:8px}
+.si-curator{border-top:1px solid var(--si-line);padding-top:14px;font-family:var(--si-serif);font-size:12.5px;line-height:1.75}
+.si-curator-label{display:block;font-family:var(--si-serif);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--si-gold);margin-bottom:8px}
+.si-note-card{border:1px solid var(--si-line);border-radius:2px;background:var(--si-paper);padding:14px 18px;display:flex;flex-direction:column;gap:10px}
 .si-note-card h2{margin:0;font-family:var(--si-serif);font-size:14px;font-weight:600;letter-spacing:.06em}
 .si-note-list{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:6px;font-family:var(--si-serif);font-size:12.5px;line-height:1.65}
 .si-museum-empty{border:1px dashed var(--si-line);border-radius:2px;padding:26px;text-align:center;font-family:var(--si-serif);color:var(--si-muted)}
 .si-dossier{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
 .si-rail{display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:6px;align-self:start}
 .si-panel{border:1px solid var(--si-line);background:var(--si-paper);padding:13px 15px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.si-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--si-line);padding-bottom:6px}
+.si-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--si-line);padding-bottom:12px}
 .si-panel-title{margin:0;font-family:var(--si-serif);font-size:13.5px;font-weight:600;letter-spacing:.05em}
-.si-panel-sub{font-size:10.5px;color:var(--si-muted);font-family:var(--si-serif);letter-spacing:.04em;white-space:nowrap}
+.si-panel-sub{font-size:11px;color:var(--si-muted);font-family:var(--si-serif);letter-spacing:.02em;white-space:nowrap}
 .si-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.si-tile{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--si-line);padding-top:4px;min-width:0}
-.si-tile-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--si-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-tile{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--si-line);padding-top:12px;min-width:0}
+.si-tile-label{font-size:11px;letter-spacing:.02em;text-transform:uppercase;color:var(--si-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .si-tile-value{font-family:var(--si-serif);font-size:18px;font-variant-numeric:tabular-nums;line-height:1.2}
 .si-tile.bad .si-tile-value{color:var(--dsw-alias-state-error-primary)}
-.si-step-when{margin-left:auto;font-size:9.5px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.si-step-err{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--si-mono);font-size:10px;line-height:1.5;color:var(--si-muted);word-break:break-word}
-.si-step-out{font-family:var(--si-serif);font-size:10.5px;color:var(--si-gold);letter-spacing:.02em;line-height:1.45}
+.si-step-when{margin-left:auto;font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-step-err{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--si-mono);font-size:11px;line-height:1.55;color:var(--si-muted);word-break:break-word}
+.si-step-out{font-family:var(--si-serif);font-size:11.5px;color:var(--si-gold);letter-spacing:.01em;line-height:1.5}
 .si-step-link{border:0;background:none;padding:0;font:inherit;font-family:var(--si-serif);font-size:12.5px;font-weight:600;color:inherit;cursor:pointer;text-align:left;letter-spacing:.02em}
 .si-step-link:hover{color:var(--si-gold)}
-.si-signatures{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--si-line);padding-top:9px}
+.si-signatures{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--si-line);padding-top:12px}
 .si-signature{display:flex;flex-direction:column;gap:1px;min-width:0}
 .si-signature-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .si-signature-name{font-family:var(--si-serif);font-size:12px;font-weight:600}
-.si-signature-advice{margin:0;font-size:10.5px;color:var(--si-muted);line-height:1.5}
+.si-signature-advice{margin:0;font-size:11.5px;color:var(--si-muted);line-height:1.55}
 @media (max-width:860px){
   .si-section,.si-tier{grid-template-columns:minmax(0,1fr);gap:8px}
   .si-section-label,.si-tier-label{position:static;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
@@ -890,17 +840,42 @@ window.__ModuleLoader__.load({
   .si-ledger{columns:2}
 }
 @media (max-width:560px){.si-ledger{columns:1}}
-.si-daily{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+.si-daily{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .si-daybars{display:flex;align-items:flex-end;gap:2px;height:86px;padding:2px 0 0;border-bottom:1px solid var(--si-line)}
 .si-daybar{flex:1;min-width:2px;height:100%;display:flex;align-items:flex-end}
 .si-daybar i{display:block;width:100%;background:color-mix(in oklab,var(--si-gold) 52%,transparent);border-radius:1px 1px 0 0;transition:background .15s ease}
 .si-daybar:hover i{background:var(--si-gold)}
 .si-daybar.zero i{background:var(--si-line)}
 .si-daybar.peak i{background:var(--si-gold)}
-.si-dayaxis{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10px;color:var(--si-muted);font-variant-numeric:tabular-nums}
+.si-dayaxis{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums}
 .si-daypeak{color:var(--si-gold);font-family:var(--si-serif);letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.si-daybar i,.si-session{transition:none}}
-.si-stamp{position:absolute;right:16px;top:14px;width:44px;height:44px;border:1px solid var(--si-gold);border-radius:50%;display:grid;place-items:center;color:var(--si-gold);font-family:var(--si-serif);font-size:10px;letter-spacing:.1em;transform:rotate(-9deg);opacity:.85;text-align:center;line-height:1.1;padding:4px}
+.si-feedback{display:flex;flex-direction:column;gap:10px}
+.si-feedback-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;line-height:1.5}
+.si-switch{display:inline-flex;align-items:center;gap:9px;min-height:30px;border:1px solid var(--si-line);background:var(--si-paper);color:var(--si-muted);border-radius:999px;padding:4px 14px 4px 7px;font:inherit;font-size:12px;line-height:1.4;letter-spacing:.02em;cursor:pointer}
+.si-switch:hover{border-color:var(--si-line-strong);color:var(--dsw-alias-label-primary)}
+.si-switch:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+.si-switch:disabled{opacity:.6;cursor:default}
+.si-switch-track{position:relative;width:32px;height:18px;border-radius:999px;background:var(--si-line);transition:background .15s ease;flex:0 0 auto}
+.si-switch-track i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--dsw-alias-bg-base);transition:transform .15s ease}
+.si-switch.on{color:var(--dsw-alias-label-primary);border-color:var(--si-line-strong)}
+.si-switch.on .si-switch-track{background:var(--si-gold)}
+.si-switch.on .si-switch-track i{transform:translateX(14px)}
+.si-feedback-error{font-size:12px;line-height:1.5;color:var(--dsw-alias-state-error-primary)}
+.si-feedback-log{display:flex;flex-direction:column;border:1px solid var(--si-line);background:var(--si-paper);border-radius:2px;overflow:hidden}
+.si-feedback-row{border-top:1px solid var(--si-line)}
+.si-feedback-row:first-child{border-top:0}
+.si-feedback-row summary{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px;cursor:pointer;font-size:12px;line-height:1.5;list-style:none}
+.si-feedback-row summary::-webkit-details-marker{display:none}
+.si-feedback-row summary:hover{background:var(--dsw-alias-bg-layer-2)}
+.si-feedback-row summary:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}
+.si-feedback-when{font-family:var(--si-mono);font-size:11px;color:var(--si-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-feedback-species{font-family:var(--si-serif);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.si-feedback-outcome{margin-left:auto;color:var(--si-muted);font-size:11.5px}
+.si-feedback-detail{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.si-feedback-meta{font-family:var(--si-mono);font-size:11px;line-height:1.6;color:var(--si-muted);word-break:break-word}
+.si-feedback-text{margin:0;padding:10px 12px;border:1px solid var(--si-line);border-radius:2px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:var(--si-mono);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+@media (prefers-reduced-motion:reduce){.si-switch-track,.si-switch-track i{transition:none}}
 @media (prefers-reduced-motion:reduce){.si-exhibit{transition:none}}
 `
 
@@ -912,10 +887,9 @@ window.__ModuleLoader__.load({
     function Plaque({ label, value, foot, tone }) {
       return h(
         'div',
-        { className: `si-plaque${tone ? ` ${tone}` : ''}` },
+        { className: `si-plaque${tone ? ` ${tone}` : ''}`, title: foot ? `${label} — ${foot}` : label },
         h('div', { className: 'si-plaque-label', title: label }, label),
         h('div', { className: 'si-plaque-value' }, value),
-        foot ? h('div', { className: 'si-plaque-foot', title: foot }, foot) : null,
       )
     }
 
@@ -952,7 +926,6 @@ window.__ModuleLoader__.load({
           h('h2', { className: 'si-card-title' }, t('pains.title')),
           h('span', { className: 'si-col-count' }, num(pains.length, locale)),
         ),
-        h('p', { className: 'si-card-hint' }, t('pains.hint')),
         pains.length === 0
           ? h('div', { className: 'si-empty' }, t('pains.empty'))
           : h(
@@ -1000,7 +973,6 @@ window.__ModuleLoader__.load({
           h('h2', { className: 'si-card-title' }, t('flows.title')),
           h('span', { className: 'si-col-count' }, num(flows.length, locale)),
         ),
-        h('p', { className: 'si-card-hint' }, t('flows.hint')),
         flows.length === 0
           ? h('div', { className: 'si-empty' }, t('flows.empty'))
           : h(
@@ -1037,16 +1009,6 @@ window.__ModuleLoader__.load({
     ]
 
     const EXHIBIT_LIMIT = 12
-
-    function Plaque({ label, value, foot, tone }) {
-      return h(
-        'div',
-        { className: `si-plaque${tone ? ` ${tone}` : ''}` },
-        h('div', { className: 'si-plaque-label', title: label }, label),
-        h('div', { className: 'si-plaque-value' }, value),
-        foot ? h('div', { className: 'si-plaque-foot', title: foot }, foot) : null,
-      )
-    }
 
     function MuseumStats({ museum, t, locale }) {
       const stats = museum.stats
@@ -1098,7 +1060,6 @@ window.__ModuleLoader__.load({
           h('h2', { style: { margin: 0 } }, t('museum.daily.title')),
           h('span', { className: 'si-col-count' }, format(t('museum.daily.week'), { count: num(week, locale) })),
         ),
-        h('p', { className: 'si-card-hint', style: { margin: 0 } }, t('museum.daily.hint')),
         daily.length === 0
           ? h('div', { className: 'si-museum-empty' }, t('museum.daily.empty'))
           : h(
@@ -1187,24 +1148,16 @@ window.__ModuleLoader__.load({
           h('span', { className: 'si-exhibit-time' }, dateTime(exhibit.time, locale)),
         ),
         h('span', { className: 'si-exhibit-species' }, exhibit.speciesLabel),
-        h('span', { className: 'si-exhibit-tool' }, [exhibit.tool || t('kind.turn'), exhibit.turn > 0 ? format(t('museum.card.turn'), { n: exhibit.turn }) : ''].filter(Boolean).join(' · ')),
         exhibit.error ? h('span', { className: 'si-exhibit-quote' }, exhibit.error) : null,
         h(
           'span',
           { className: 'si-exhibit-badges' },
           h('span', { className: `si-badge${tone ? ` ${tone}` : ''}` }, t(`museum.outcome.${exhibit.outcome}`)),
-          exhibit.verdict === 'retried-verbatim'
-            ? h('span', { className: 'si-badge gold' }, format(t('museum.card.retried'), { n: Math.max(1, exhibit.retries) }))
-            : null,
-          exhibit.repeated ? h('span', { className: 'si-badge bad' }, t('museum.card.repeated')) : null,
-          reflected ? h('span', { className: 'si-badge gold' }, t('museum.card.reflected')) : null,
-          exhibit.refused ? h('span', { className: 'si-badge bad' }, t('museum.card.refused')) : null,
         ),
         h(
           'span',
           { className: 'si-exhibit-foot' },
           h('span', { className: 'si-exhibit-session', title: exhibit.sessionTitle }, exhibit.sessionTitle || '—'),
-          h('span', { className: 'si-exhibit-open' }, t('museum.card.open') + ' →'),
         ),
       )
     }
@@ -1214,15 +1167,15 @@ window.__ModuleLoader__.load({
      * as a narrow niche instead of an empty column; the legend carries the words
      * and the number, the band carries the proportion.
      */
-    function PropBand({ rows, total, title, body, axis, onPick, t, locale }) {
+    function PropBand({ rows, total, title, body, onPick, t, locale }) {
       const safe = total > 0 ? total : 1
       return h(
         'div',
         { className: 'si-route' },
-        h('div', { className: 'si-band-cap' }, h('b', null, title), h('span', null, body)),
+        h('div', { className: 'si-band-cap' }, h('b', null, title), body ? h('span', null, body) : null),
         h(
           'div',
-          { className: 'si-band', role: 'img', 'aria-label': `${title} ${body}` },
+          { className: 'si-band', role: 'img', 'aria-label': body ? `${title} ${body}` : title },
           rows.map((row) => {
             const share = row.count / safe
             const label = `${row.name} · ${num(row.count, locale)} · ${pct(share)}`
@@ -1241,7 +1194,6 @@ window.__ModuleLoader__.load({
             )
           }),
         ),
-        axis ? h('div', { className: 'si-axis' }, axis) : null,
         h(
           'div',
           { className: 'si-legend' },
@@ -1294,16 +1246,17 @@ window.__ModuleLoader__.load({
           h(
             'span',
             { className: 'si-col-count' },
-            filtered ? format(t('museum.filter.result'), { n: num(total, locale) }) : '',
+            filtered
+              ? format(t('museum.filter.result'), { n: num(total, locale) })
+              : format(t('museum.board.shown'), { shown: num(shownTotal, locale), total: num(storedTotal, locale) }),
           ),
         ),
-        h('p', { className: 'si-card-hint' }, t('museum.board.hint')),
         total === 0
           ? h(
               'div',
               { className: 'si-museum-empty' },
               h('div', null, filtered ? t('museum.filter.empty') : t('museum.empty')),
-              filtered ? null : h('div', { style: { fontSize: 11.5, marginTop: 4 } }, t('museum.empty.hint')),
+              filtered ? null : h('div', { style: { fontSize: 11.5, marginTop: 8 } }, t('museum.empty.hint')),
             )
           : h(
               React.Fragment,
@@ -1312,8 +1265,7 @@ window.__ModuleLoader__.load({
                 rows: halls.map((hall) => ({ id: hall.id, roman: hall.roman, name: hall.name, count: filtered ? hall.rows.length : hall.stored, tone: hall.tone })),
                 total: filtered ? total : storedTotal,
                 title: t('museum.band.title'),
-                body: filtered ? format(t('museum.filter.result'), { n: num(total, locale) }) : format(t('museum.band.body'), { total: num(storedTotal, locale), shown: num(shownTotal, locale) }),
-                axis: t('museum.band.axis'),
+                body: filtered ? format(t('museum.filter.result'), { n: num(total, locale) }) : '',
                 onPick: jump,
                 t,
                 locale,
@@ -1334,16 +1286,14 @@ window.__ModuleLoader__.load({
                       { className: 'si-section-label' },
                       h('span', { className: 'si-section-roman' }, hall.roman),
                       h('span', { className: 'si-section-name' }, hall.name),
-                      h('span', { className: 'si-section-count' }, num(hall.rows.length, locale), h('span', null, t('museum.hall.hung'))),
-                      h('p', { className: 'si-section-hint' }, t(`museum.hall.${hall.id}.hint`)),
+                      h('span', { className: 'si-section-count' }, num(hall.rows.length, locale)),
                       h('p', { className: 'si-section-hint' }, format(t('museum.hall.stored'), { n: num(hall.stored, locale) })),
-                      rare ? h('span', { className: 'si-section-flag' }, t('museum.hall.rare')) : null,
                     ),
                     h(
                       'div',
                       { className: 'si-wall-grid' },
                       visible.length === 0
-                        ? h('div', { className: 'si-empty', style: { fontSize: 11 } }, t('museum.hall.empty'))
+                        ? h('div', { className: 'si-empty', style: { fontSize: 11.5 } }, t('museum.hall.empty'))
                         : visible.map((exhibit) => h(ExhibitCard, { key: exhibit.id, exhibit, t, locale, onOpen })),
                       remaining > 0
                         ? h(
@@ -1369,7 +1319,6 @@ window.__ModuleLoader__.load({
         'section',
         { className: 'si-note-card' },
         h('h2', null, t('museum.notes.title')),
-        h('p', { className: 'si-card-hint', style: { margin: 0 } }, t('museum.notes.hint')),
         h(
           'ul',
           { className: 'si-note-list' },
@@ -1444,7 +1393,6 @@ window.__ModuleLoader__.load({
         h(
           'section',
           { className: 'si-placard' },
-          reflected ? h('div', { className: 'si-stamp', 'aria-hidden': true }, t(`museum.reflect.${reflection.kind}`)) : null,
           h(
             'div',
             { className: 'si-placard-top' },
@@ -1626,13 +1574,11 @@ window.__ModuleLoader__.load({
           h('h2', { className: 'si-card-title' }, t('board.title')),
           h('span', { className: 'si-col-count' }, num(total, locale)),
         ),
-        h('p', { className: 'si-card-hint' }, t('board.hint')),
         h(PropBand, {
           rows: tiers.map((tier) => ({ id: tier.id, roman: tier.roman, name: tier.name, count: tier.rows.length, tone: tier.tone })),
           total,
           title: t('board.band.title'),
           body: format(t('board.band.body'), { n: num(total, locale) }),
-          axis: t('board.band.axis'),
           onPick: jump,
           t,
           locale,
@@ -1669,10 +1615,9 @@ window.__ModuleLoader__.load({
               { className: 'si-tier', key: tier.id, id: `si-tier-${tier.id}` },
               h(
                 'div',
-                { className: 'si-tier-label' },
+                { className: 'si-tier-label', title: t(tier.hint) },
                 h('span', { className: 'si-tier-name' }, h('span', { className: 'si-tier-roman' }, tier.roman), tier.name),
                 h('span', { className: 'si-tier-count' }, num(tier.rows.length, locale), h('span', null, t('board.count'))),
-                h('p', { className: 'si-tier-hint' }, t(tier.hint)),
               ),
               body,
             )
@@ -1699,7 +1644,6 @@ window.__ModuleLoader__.load({
           'div',
           { className: 'si-panel-head' },
           h('h2', { className: 'si-panel-title' }, t('detail.rail')),
-          h('span', { className: 'si-panel-sub' }, t('detail.rail.hint')),
         ),
         h(
           'div',
@@ -2121,7 +2065,9 @@ window.__ModuleLoader__.load({
                   'div',
                   { className: 'si-panel-head' },
                   h('h2', { className: 'si-panel-title' }, t('detail.trail')),
-                  h('span', { className: 'si-panel-sub' }, trail.length > 0 ? format(t('detail.trail.count'), { n: num(trail.length, locale) }) : t('detail.trail.hint')),
+                  trail.length > 0
+                    ? h('span', { className: 'si-panel-sub' }, format(t('detail.trail.count'), { n: num(trail.length, locale) }))
+                    : null,
                 ),
                 trail.length === 0
                   ? h('div', { className: 'si-empty' }, t('detail.trail.empty'))
@@ -2159,6 +2105,129 @@ window.__ModuleLoader__.load({
             )
           : null,
         session ? h(AuditPanel, { key: session.id, sessionId: session.id, t, locale, model, initial: state.audit }) : null,
+      )
+    }
+
+    /** One line for the audit outcome of an injection record. */
+    function feedbackOutcome(record, t) {
+      const outcome = record?.outcome ?? {}
+      const parts = []
+      if (outcome.firstToolOk === true) parts.push(t('feedback.outcome.nextOk'))
+      else if (outcome.firstToolOk === false) parts.push(t('feedback.outcome.nextFailed'))
+      else if (outcome.closed) parts.push(t('feedback.outcome.noNext'))
+      if (outcome.sameSpeciesAgain === true) parts.push(t('feedback.outcome.again'))
+      else if (outcome.closed) parts.push(t('feedback.outcome.clean'))
+      return parts.join(' · ')
+    }
+
+    /**
+     * The opt-in switch for live feedback plus its audit log. It is its own
+     * island: an older Host without the route simply shows no control, and a
+     * failed toggle never takes the museum down with it.
+     */
+    function FeedbackPanel({ t, locale, refresh }) {
+      const [state, setState] = useState(null)
+      const [open, setOpen] = useState(false)
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState(null)
+
+      useEffect(() => {
+        const controller = new AbortController()
+        fetch(`${API}/feedback`, { signal: controller.signal })
+          .then(async (response) => {
+            const payload = await readJsonResponse(response)
+            if (!response.ok || payload.ok === false) throw Object.assign(new Error(payload.message || `HTTP ${response.status}`), { code: payload.code })
+            return payload
+          })
+          .then((payload) => {
+            setState({ enabled: payload.enabled === true, records: Array.isArray(payload.records) ? payload.records : [] })
+          })
+          .catch(() => {
+            /* no feedback route in this Host: no control, no broken page */
+          })
+        return () => controller.abort()
+      }, [refresh])
+
+      const toggle = useCallback(async () => {
+        if (!state || busy) return
+        setBusy(true)
+        try {
+          const response = await fetch(`${API}/feedback`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-dsh-panel': 'error-museum' },
+            body: JSON.stringify({ enabled: !state.enabled }),
+          })
+          const payload = await readJsonResponse(response)
+          if (!response.ok || payload.ok === false) throw new Error(payload.message || `HTTP ${response.status}`)
+          setState({ enabled: payload.enabled === true, records: Array.isArray(payload.records) ? payload.records : [] })
+          setError(null)
+        } catch (reason) {
+          setError(format(t('feedback.error'), { message: reason?.message ?? String(reason) }))
+        } finally {
+          setBusy(false)
+        }
+      }, [state, busy, t])
+
+      if (!state) return null
+      const records = state.records
+      return h(
+        'div',
+        { className: 'si-feedback' },
+        h(
+          'div',
+          { className: 'si-feedback-bar' },
+          h(
+            'button',
+            {
+              type: 'button',
+              role: 'switch',
+              'aria-checked': state.enabled,
+              className: `si-switch${state.enabled ? ' on' : ''}`,
+              title: t('feedback.hint'),
+              onClick: toggle,
+              disabled: busy,
+            },
+            h('span', { className: 'si-switch-track', 'aria-hidden': true }, h('i')),
+            h('span', null, t('feedback.label')),
+          ),
+          records.length > 0
+            ? h(
+                'button',
+                { type: 'button', className: 'si-btn ghost', 'aria-expanded': open, onClick: () => setOpen((value) => !value) },
+                `${t('feedback.records.title')} ${records.length}`,
+              )
+            : null,
+          error ? h('span', { className: 'si-feedback-error', role: 'alert' }, error) : null,
+        ),
+        open && records.length > 0
+          ? h(
+              'section',
+              { className: 'si-feedback-log', 'aria-label': t('feedback.records.title') },
+              records.map((record) =>
+                h(
+                  'details',
+                  { key: record.id, className: 'si-feedback-row' },
+                  h(
+                    'summary',
+                    null,
+                    h('span', { className: 'si-feedback-when' }, dateTime(record.at, locale)),
+                    h('span', { className: 'si-feedback-species' }, record.speciesLabel || record.species),
+                    h('span', { className: 'si-feedback-outcome' }, feedbackOutcome(record, t)),
+                  ),
+                  h(
+                    'div',
+                    { className: 'si-feedback-detail' },
+                    h(
+                      'span',
+                      { className: 'si-feedback-meta' },
+                      [record.sessionId, record.rule, record.channel, record.language].filter(Boolean).join(' · '),
+                    ),
+                    h('pre', { className: 'si-feedback-text' }, record.text),
+                  ),
+                ),
+              ),
+            )
+          : null,
       )
     }
 
@@ -2229,25 +2298,11 @@ window.__ModuleLoader__.load({
       const data = report.data
       const totals = data?.totals
       const museum = data?.museum
-      const stats = museum?.stats
-      const sessionsSubtitle = totals
-        ? format(t('page.subtitle'), {
-            days,
-            sessions: num(totals.sessions, locale),
-            calls: num(totals.toolCalls, locale),
-            failureRate: pct(totals.failureRate),
-            redundancyRate: pct(totals.redundancyRate),
-          })
-        : t('loading')
-      const museumSubtitle = stats
-        ? format(t('museum.subtitle'), {
-            days,
-            exhibits: num(stats.exhibits, locale),
-            sessions: num(stats.sessions, locale),
-            recovery: pct(stats.recoveryRate),
-            reflection: pct(stats.reflectionRate),
-          })
-        : t('museum.loading')
+      const subtitleSessions = view === 'museum' ? museum?.stats?.sessions : totals?.sessions
+      const subtitle =
+        data && Number.isFinite(Number(subtitleSessions))
+          ? format(t('page.subtitle'), { days, sessions: num(subtitleSessions, locale) })
+          : t('loading')
 
       const openSession = (id) => {
         setExhibitId(null)
@@ -2279,7 +2334,6 @@ window.__ModuleLoader__.load({
                 'div',
                 { className: 'si-museum-name' },
                 h('h1', null, t('panel.title')),
-                t('panel.title') === t('museum.latin') || locale === 'en' ? null : h('span', { className: 'si-museum-latin' }, t('museum.latin')),
               ),
               h(
                 'div',
@@ -2324,26 +2378,21 @@ window.__ModuleLoader__.load({
                     className: 'si-btn',
                     onClick: () => setTick((value) => value + 1),
                     disabled: report.status === 'loading',
+                    title: data?.scope
+                      ? format(t('page.cache'), {
+                          reused: num(data.scope.reused, locale),
+                          read: num(data.scope.read, locale),
+                          ms: num(data.scope.elapsedMs, locale),
+                        })
+                      : undefined,
                   },
                   report.status === 'loading' ? t('loading') : t('action.refresh'),
                 ),
               ),
             ),
-            h('p', { className: 'si-museum-tagline' }, t('museum.tagline')),
-            h('div', { className: 'si-ornament', 'aria-hidden': true }, h('i')),
-            h('p', { className: 'si-sub', style: { margin: '9px 0 0' } }, view === 'museum' ? museumSubtitle : sessionsSubtitle),
-            data?.scope
-              ? h(
-                  'p',
-                  { className: 'si-note', style: { margin: '3px 0 0' } },
-                  format(t('page.cache'), {
-                    reused: num(data.scope.reused, locale),
-                    read: num(data.scope.read, locale),
-                    ms: num(data.scope.elapsedMs, locale),
-                  }),
-                )
-              : null,
+            h('p', { className: 'si-sub', style: { margin: '7px 0 0' } }, subtitle),
           ),
+          h(FeedbackPanel, { t, locale, refresh: tick }),
           exhibitId
             ? h(ExhibitDetail, {
                 exhibit: activeExhibit,
@@ -2374,7 +2423,6 @@ window.__ModuleLoader__.load({
                         'div',
                         { className: 'si-card' },
                         h('div', { className: 'si-empty' }, h('span', { className: 'si-spin' }), ' ', t('loading')),
-                        h('p', { className: 'si-note' }, t('loading.hint')),
                       )
                     : null,
                   report.status === 'error'
@@ -2409,7 +2457,6 @@ window.__ModuleLoader__.load({
                                   `◈ ${t('museum.filter.reflect')}`,
                                 ),
                               ),
-                              h('p', { className: 'si-card-hint', style: { margin: 0 } }, t('museum.species.hint')),
                               h(SpeciesWall, { museum, active: species, onPick: setSpecies, t, locale }),
                               (species || onlyReflected) && museum
                                 ? h(

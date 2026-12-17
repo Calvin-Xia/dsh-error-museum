@@ -4,7 +4,7 @@ DeepSeek Harness 插件：把最近 30 天（可切 7 / 30 / 90 天）的 DSH �
 
 ## 安装
 
-v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403：Desktop 代理会剥离 `sec-fetch-site`，现在改为信任 Host 已认证并传入的 Peer。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
+v0.4.2 新增默认关闭的轨迹内回灌（`agent.inject()` 追加固定英文提示）与注入记录，并收敛前端文案与间距；v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403（信任 Host 已认证并传入的 Peer）。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
 
 ```powershell
 dsh plugin --profile <profile> add dsh-error-museum
@@ -18,7 +18,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 "dsh-error-museum": "link:C:/path/to/dsh-error-museum"
 ```
 
-再把它加进同一个文件的 `dsh.profile.bundles`，装一次依赖。面板需要 Web 界面；没有 `webServer` 的 profile 里插件保持静默。
+再把它加进同一个文件的 `dsh.profile.bundles`，装一次依赖。面板需要 Web 界面；没有 `webServer` 的 profile 里面板保持静默不报错，但通过配置开启的轨迹内回灌仍会工作。
 
 ## 它回答三个问题
 
@@ -39,7 +39,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 
 ## 陈列方式（为什么不是并排四栏）
 
-展厅的四类处置、会话的三种状态，都是**数量差异很大、而且有先后含义**的序列：复原 278 件 / 重试 170 / 交还 7 / 搁置 24，高痛点 21 / 有冗余 20 / 平稳 46。等宽竖列会让少的一列变成空白、多的一列垂到地上，所以这里换了一套统一的陈列语言：
+展厅的四类处置、会话的三种状态，都是**数量差异很大、而且有先后含义**的序列：例如某一期复原 278 件 / 重试 170 / 交还 7 / 搁置 24，高痛点 21 / 有冗余 20 / 平稳 46。等宽竖列会让少的一列变成空白、多的一列垂到地上，所以这里换了一套统一的陈列语言：
 
 | 手段 | 用在哪 | 解决什么 |
 |---|---|---|
@@ -48,7 +48,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 | **分级陈列** | 会话看板 | 出问题的逐张展开（卡片），有冗余的排成紧凑行，平稳的排成名录（46 个会话三列收完）；数量大的类型换形式，不加高 |
 | **档案页** | 会话详情 | 左侧按时间列出这一会话的每次失败（工具、错误原文、之后怎么处置、几步回到正轨），右侧边栏放现场数据、工具分布、重复调用 |
 
-两处数字要分清：**馆藏**是全量计数（479 件），**陈列**是本期上墙的展品（默认 90 件，每室先展 12 件，其余按「再陈列」补）。
+两处数字要分清：**馆藏**是全量计数（某期可能是 479 件），**陈列**是本期上墙的展品（默认 90 件，每室先展 12 件，其余按「再陈列」补）。
 
 「会话」页签是同一套语言：顶部一条状态带，下面按信号分级陈列（高痛点卡片 / 有冗余紧凑行 / 平稳名录），再加上重复痛点、冗余流程与「用模型深挖」；会话详情即上面那张档案页，每次失败都能直接跳回展签。
 
@@ -68,7 +68,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 - `live`：还在进行中的会话可能继续增长，因此**每次都会重读**；等它关闭后重读最后一次，之后就一直复用。
 - `digestVersion`：判定规则变化时手动加一（当前 3：引入博物馆时 +1，加入按天入藏计数时再 +1），旧缓存自动失效重读，而不是继续报旧数字。
 
-所以第二次打开面板时，通常只有当前活跃的几个会话需要读，其余直接复用摘要；`analyzeSessions` 的聚合本身只有毫秒级。点「刷新」等于忽略缓存全量重读。页头会显示这一轮的实际开销：`摘要缓存：复用 N · 新读 M · 用时 X ms`。
+所以第二次打开面板时，通常只有当前活跃的几个会话需要读，其余直接复用摘要；`analyzeSessions` 的聚合本身只有毫秒级。点「刷新」等于忽略缓存全量重读。这一轮的实际开销（`摘要缓存：复用 N · 新读 M · 用时 X ms`）在「刷新」按钮的悬停提示里。
 
 再叠一层进程内报告缓存（`cacheMs`，默认 10 分钟），同一页面反复开关不重复聚合。
 
@@ -76,7 +76,20 @@ dsh plugin --profile <profile> add dsh-error-museum
 
 ## 数据从哪来
 
-全部读取本机会话语料（`ctx.sessionQuery`）。只有点「用模型深挖」时才调用 `ctx.llm.stream`，发送的是**该会话的摘要**（用户消息、折叠后的工具时间线、失败原文），不是完整日志；模型由 `agentDefaultModel.currentSelection()` 决定，不需要在这里填 provider 或 key。分析结果写入 `$DSH_HOME/dsh-error-museum/audits.json`。
+全部读取本机会话语料（`ctx.sessionQuery`）。只有点「用模型深挖」时才调用 `ctx.llm.stream`，发送的是**该会话的摘要**（用户消息、折叠后的工具时间线、失败原文），不是完整日志；模型由 `agentDefaultModel.currentSelection()` 决定，不需要在这里填 provider 或 key。分析结果写入 `$DSH_HOME/dsh-error-museum/audits.json`。轨迹内回灌不调用任何模型。
+
+## 轨迹内回灌（默认关闭）
+
+面板里的「自动回灌」开关默认关。打开后，插件**只观察已提交的会话事件**，对运行中的顶层会话生效：同一回合内同一物种第二次失败，或这次失败本身是对先前失败调用的原样重试（同工具、同规范化参数）时，经 `agent.inject()` 在下一步请求尾部追加一条固定的英文提示。子代理 / workflow 子会话与没有 live Agent 的会话永不注入。
+
+- **白名单是闭合的 11 个物种**：fs-stale-version、fs-not-observed、edit-no-match、edit-noop、read-out-of-range、path-not-found、command-not-found、approval-denied、auto-review-denied、sandbox-denied、nonzero-exit；每个物种只有一条许可动作。`tool-error`、`code:*`、超时、传输失败、自动评审自身故障、终端启动失败、回合级错误与 `user-*` 信号都不触发。
+- **提醒由代码生成**：`<error-museum-context>` 包裹，首行声明不是用户发言，随后是物种与次数，加那一条许可动作；最长 287 字符（上限 320）。不把错误原文、路径、工具名或模型生成的文字写进模板；模板固定英文，不随界面语言变化，也没有语言配置。将来即使引入模型层，模型也只能从枚举动作里选，由代码渲染。
+- **预算**：每会话每物种最多一次，整会话默认最多 3 条（`feedbackCap` 可调为 1–10）。第一次失败不打扰。
+- **不破坏 KV cache**：只用 `agent.inject()` 的追加语义，在下一步请求末尾多一条消息；不改 system prompt、不改工具 schema、不改模型选择、不重写历史消息，也不改写工具结果。已缓存的前缀保持不变，只是多出这段后缀。代价是提醒会随会话历史保留到压缩。`agent.inject()` 可能错过已认领下一批的 pre-step，取消或销毁也可能丢弃 pending。
+- **开关**：`feedback` 配置给默认值；面板里的开关是运行时选择，存在 `$DSH_HOME/dsh-error-museum/feedback.json` 的 `enabled` 里并优先于配置默认值。没有 Web 的 profile 可以只用配置打开；切换对 live 会话立刻生效。关闭只停止后续注入，不抹除已进入会话历史的消息，未闭合的注入记录标为 `disabled`。开关状态与记录在同一个文件，随 `days` 保留最多 200 条。
+- **注入记录**：面板里的「注入记录」可展开看会话、物种、规则、通道、语言与原文。每条记录带后果——第一次后续工具调用的成败、之后是否再次出现同物种失败；在本回合结束或后续 3 次工具结果时闭合（先到者为准）。只有真正交给 `agent.inject()` 的消息才落记录。
+
+> 升级提示：面板客户端从磁盘刷新，但 Host 半只在 DSH 启动时加载。升级到 0.4.2 后请完整重启 DSH；若标题下没有「自动回灌」，先确认 `GET /dsh-error-museum/api/feedback` 已不再是 404。
 
 ## 配置
 
@@ -89,6 +102,8 @@ dsh plugin --profile <profile> add dsh-error-museum
 | `budgetMs` | `25000` | 单次读取时间预算，超出后只分析较新的部分，其余在下次刷新时补齐 |
 | `cacheMs` | `600000` | 进程内报告缓存时长 |
 | `concurrency` | `4` | 并发读取会话数 |
+| `feedback` | `false` | 是否默认开启轨迹内回灌；面板运行时开关会覆盖它 |
+| `feedbackCap` | `3` | 每会话最多注入条数（1–10） |
 
 ## 页面状态
 
@@ -100,7 +115,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 - 处置与自省是确定性规则 + 统计，不做语义判断；语义层面的判断交给「用模型深挖」。
 - 展品陈列有上限（默认 90 件，每室先展 12 件），数字指标不受影响；展签只展示失败前后有限的几步（前 3 / 后 4 次调用）。
 - reason 里的私有推理只在日志中存在时才被引用；模型没有留下文字时，展签如实写「没有留下文字」。
-- 页面依赖 Web 界面；没有 `webServer` 的 profile 里插件保持静默不报错。
+- 面板依赖 Web 界面；没有 `webServer` 的 profile 里不注册面板路由、保持静默不报错，已通过配置开启的回灌仍会工作。
 
 ## 开发
 
