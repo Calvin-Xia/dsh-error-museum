@@ -28,7 +28,7 @@ web
 
 - DSH 插件：Web 客户端侧栏面板入口名为「错误博物馆」；Host 半经 `webServer` 注册 `/dsh-error-museum/api` 路由，Web 半是手写的 `client.js`，没有构建步骤、没有运行时依赖。
 - 数据来自本机会话语料（`sessionQuery`）。摘要按会话缓存到 `$DSH_HOME/dsh-error-museum/digests.json`；模型深挖使用 profile 的默认模型（`ctx.llm.stream`），结果存 `audits.json`。
-- 当前声明兼容 DSH 0.2（Cordis 4.1）与 0.3（Cordis 4.2）。在没有 `webServer` 的 profile 里，今天的行为是保持静默。
+- 当前声明兼容 DSH 0.2（Cordis 4.1）、0.3（Cordis 4.2）与 0.4.0-rc.1 起的 0.4 系列（Cordis 4.3）。在没有 `webServer` 的 profile 里，今天的行为是保持静默。
 - 界面文案与文档提供 zh / en；真实会话与错误文本中英混杂，来自桌面与命令行两类 profile。
 
 ## Capabilities and Constraints

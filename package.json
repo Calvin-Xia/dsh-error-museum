@@ -1,6 +1,6 @@
 {
   "name": "dsh-error-museum",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "description": "An error museum for DeepSeek Harness: turns the last N days of confirmed failures into exhibits, grouped by how the model handled each one, and keeps the real trajectory and verbatim error around it.",
   "icon": "icon.svg",
@@ -59,10 +59,10 @@
   ],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0 || ~4.3.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -73,6 +73,6 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0"
+    "@deepseek-ai/cordis": "~4.3.0"
   }
 }

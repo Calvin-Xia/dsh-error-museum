@@ -4,7 +4,7 @@ DeepSeek Harness 插件：把最近 30 天（可切 7 / 30 / 90 天）的 DSH �
 
 ## 安装
 
-v0.4.2 新增默认关闭的轨迹内回灌（`agent.inject()` 追加固定英文提示）与注入记录，并收敛前端文案与间距；v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403（信任 Host 已认证并传入的 Peer）。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
+v0.4.3 适配 DSH 0.4.0-rc.1（Cordis 4.3）；v0.4.2 新增默认关闭的轨迹内回灌（`agent.inject()` 追加固定英文提示）与注入记录，并收敛前端文案与间距；v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403（信任 Host 已认证并传入的 Peer）。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 / 0.4 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
 
 ```powershell
 dsh plugin --profile <profile> add dsh-error-museum
@@ -89,7 +89,7 @@ dsh plugin --profile <profile> add dsh-error-museum
 - **开关**：`feedback` 配置给默认值；面板里的开关是运行时选择，存在 `$DSH_HOME/dsh-error-museum/feedback.json` 的 `enabled` 里并优先于配置默认值。没有 Web 的 profile 可以只用配置打开；切换对 live 会话立刻生效。关闭只停止后续注入，不抹除已进入会话历史的消息，未闭合的注入记录标为 `disabled`。开关状态与记录在同一个文件，随 `days` 保留最多 200 条。
 - **注入记录**：面板里的「注入记录」可展开看会话、物种、规则、通道、语言与原文。每条记录带后果——第一次后续工具调用的成败、之后是否再次出现同物种失败；在本回合结束或后续 3 次工具结果时闭合（先到者为准）。只有真正交给 `agent.inject()` 的消息才落记录。
 
-> 升级提示：面板客户端从磁盘刷新，但 Host 半只在 DSH 启动时加载。升级到 0.4.2 后请完整重启 DSH；若标题下没有「自动回灌」，先确认 `GET /dsh-error-museum/api/feedback` 已不再是 404。
+> 升级提示：面板客户端从磁盘刷新，但 Host 半只在 DSH 启动时加载。升级插件或 DSH 后请完整重启 DSH；若标题下没有「自动回灌」，先确认 `GET /dsh-error-museum/api/feedback` 已不再是 404。
 
 ## 配置
 
