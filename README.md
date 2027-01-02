@@ -4,7 +4,7 @@ DeepSeek Harness 插件：把最近 30 天（可切 7 / 30 / 90 天）的 DSH �
 
 ## 安装
 
-v0.4.3 适配 DSH 0.4.0-rc.1（Cordis 4.3）；v0.4.2 新增默认关闭的轨迹内回灌（`agent.inject()` 追加固定英文提示）与注入记录，并收敛前端文案与间距；v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403（信任 Host 已认证并传入的 Peer）。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 / 0.4 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
+v0.4.4 复核 DSH 0.4.0-rc.2（Cordis 4.3）：从 0.4.0-rc.1 升级无需额外迁移；v0.4.3 适配 DSH 0.4.0-rc.1（Cordis 4.3）；v0.4.2 新增默认关闭的轨迹内回灌（`agent.inject()` 追加固定英文提示）与注入记录，并收敛前端文案与间距；v0.4.1 修复 DSH 0.3.0-rc.3 Desktop 下的 403（信任 Host 已认证并传入的 Peer）。仍适配 DSH 0.3.0-rc.2 起的 0.3 系列（Cordis 4.2），保留 DSH 0.2.2-rc.5 起的 0.2 系列（Cordis 4.1）。使用 DSH 0.3 / 0.4 CLI 时需要 Node.js `^24.22.3` 或 `>=26.13.1`。Desktop 使用内置运行时。升级前请在独立 `DSH_HOME` 验证，保留已有的 `dsh-error-museum` 条目，避免重复插入。
 
 ```powershell
 dsh plugin --profile <profile> add dsh-error-museum
